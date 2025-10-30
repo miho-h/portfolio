@@ -1,0 +1,16 @@
+// ブレークポイントとmixin
+
+$breakpoints: (
+ //スマホ版
+ "sp": "screen and (max-width: 767px)",
+//タブレット版　1024pxはタブレットを横にしたときの画面幅
+ "tb": "screen and (min-width: 768px) and (max-width: 1024px)",
+//pc版
+ "pc": "screen and (min-width: 768px)",
+) !default;
+
+@mixin mq($breakpoint: pc) {
+ @media #{map-get($breakpoints, $breakpoint)} {
+  @content;
+ }
+}
